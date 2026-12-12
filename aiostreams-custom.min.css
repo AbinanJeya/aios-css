@@ -107,3 +107,23 @@ min-width:300px!important;max-width:360px;padding:10px!important;border-radius:2
 [role=separator]{margin:6px 12px!important;background:rgba(255,255,255,.08)!important}
 }
 }
+
+/* 26. HOVER POPUP INFO PANEL (from the Notflix theme, without its outline/glow): picture on top with the logo,
+   a dark panel under it with scores first, year, age-rating box, genres and a two-line description */
+:root{--preview-panel:#181818;--preview-panel-height:7.5rem;--preview-bar-room:.75rem}
+[data-ui='card-preview']:not(:has(> .h-full)){--preview-h:var(--preview-panel-height);padding-bottom:var(--preview-h);background:var(--preview-panel);translate:0 calc(var(--preview-h) / -2)}
+[data-ui='card-preview']:not(:has(> .h-full)):has([data-ui='progress-bar']){--preview-h:calc(var(--preview-panel-height) + var(--preview-bar-room))}
+[data-ui='card-preview']:not(:has(> .h-full)) > div:first-child > div > div:nth-child(2){inset:auto;top:100%;left:0;right:0;height:var(--preview-h);padding:.5rem 1rem 0;opacity:1}
+[data-ui='card-preview']:not(:has(> .h-full)) > div:first-child > div > div:nth-child(2) > div:nth-child(2){position:static;padding:0}
+[data-ui='card-preview']:not(:has(> .h-full)) > div:first-child > div > div:nth-child(2) > div:first-child{inset:auto 0 100% 0;height:6rem;background:linear-gradient(to top,rgb(0 0 0/.6),transparent)}
+[data-ui='card-preview']:not(:has(> .h-full)) :is([data-ui='card-preview-logo'],[data-ui='card-preview-title']){position:absolute;inset-inline-start:1rem;bottom:calc(100% + 1rem);max-width:55%}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-logo']{max-height:4.5rem;filter:drop-shadow(0 2px 8px rgb(0 0 0/.6))}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-title']{font-size:1.5rem;line-height:1.75rem;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 10px rgb(0 0 0/.7)}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-meta']{flex-wrap:nowrap;gap:0 .875rem;overflow:hidden;white-space:nowrap;font-size:.875rem;font-weight:600;color:rgb(255 255 255/.75)}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-meta'] [data-ui='meta-separator']{display:none}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-meta'] [data-name='score']{order:-1;color:#fff;font-weight:700}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-meta'] [data-name='rating']{padding:0 .375rem;border:1px solid rgb(255 255 255/.5);border-radius:2px;font-size:.75rem;line-height:1.25rem;color:#fff}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-episode']{font-size:.875rem;color:rgb(255 255 255/.75)}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-genres']{font-size:.875rem;font-weight:500;color:#fff}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-overview']{font-size:.8125rem;color:rgb(255 255 255/.7);-webkit-line-clamp:2;line-clamp:2}
+[data-ui='card-preview']:not(:has(> .h-full)) [data-ui='progress-bar']{inset-inline:1rem;top:auto;bottom:.875rem;border-radius:9999px;overflow:hidden}
