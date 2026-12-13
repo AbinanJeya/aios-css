@@ -158,3 +158,11 @@ html[data-tv] [data-ui='media-row-item'][data-open] :is([data-ui='poster-card-te
 html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] div:has(> div > [data-ui^='card-preview-']) > div:first-child{border-radius: var(--open-radius)}
 html[data-tv] [data-ui='media-row-item'][data-trailer] [data-ui='open-card'] div:has(> div > [data-ui^='card-preview-']) > div:first-child{opacity: 0}
 html[data-tv] [data-ui='media-row'] :is([data-nav-self-scroll],.UI-Carousel__content),html[data-tv] [data-ui='media-row'] [data-ui='media-row-item'][data-open],html[data-tv] [data-ui='media-row-item'] [data-focus-frame]{transition:none}
+
+/* 29. TV open cards: same look as the desktop hover popup (dark panel joined under the picture, desktop text sizes, 2-line description) */
+html[data-tv]{--open-panel-offset:0rem;--open-panel-height:7.5rem}
+html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] > div > div:first-child{border-radius:var(--open-radius) var(--open-radius) 0 0}
+html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] div:has(> [data-ui^='card-preview-']){background:#181818;min-height:var(--open-panel-height);padding:.5rem 1rem .75rem;border-radius:0 0 var(--open-radius) var(--open-radius);text-shadow:none;box-shadow:0 10px 24px rgb(0 0 0/.5)}
+html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] [data-ui='card-preview-meta']{font-size:.875rem;color:rgb(255 255 255/.75)}
+html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] [data-ui='card-preview-genres']{font-size:.875rem}
+html[data-tv] [data-ui='media-row-item'][data-open] [data-ui='open-card'] [data-ui='card-preview-overview']{font-size:.8125rem;color:rgb(255 255 255/.7);-webkit-line-clamp:2;line-clamp:2}
