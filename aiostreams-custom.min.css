@@ -127,3 +127,11 @@ min-width:300px!important;max-width:360px;padding:10px!important;border-radius:2
 [data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-genres']{font-size:.875rem;font-weight:500;color:#fff}
 [data-ui='card-preview']:not(:has(> .h-full)) [data-ui='card-preview-overview']{font-size:.8125rem;color:rgb(255 255 255/.7);-webkit-line-clamp:2;line-clamp:2}
 [data-ui='card-preview']:not(:has(> .h-full)) [data-ui='progress-bar']{inset-inline:1rem;top:auto;bottom:.875rem;border-radius:9999px;overflow:hidden}
+
+/* 27. TV / remote focus: same facts styling as the hover popup (text only, no layout changes) */
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-meta']{flex-wrap:nowrap;gap:0 .875rem;overflow:hidden;white-space:nowrap;font-weight:600}
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-meta'] [data-ui='meta-separator']{display:none}
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-meta'] [data-name='score']{order:-1;color:#fff;font-weight:700}
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-meta'] [data-name='rating']{padding:0 .375rem;border:1px solid rgb(255 255 255/.5);border-radius:2px;font-size:.75rem;line-height:1.25rem;color:#fff}
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-genres']{font-weight:500;color:#fff}
+:is([data-ui='open-card'],[data-ui='card-preview']) [data-ui='card-preview-overview']{-webkit-line-clamp:2;line-clamp:2}
